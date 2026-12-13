@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - SportGear</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">⚡ SPORTGEAR</a>
+      <nav>
+        <a href="index.html" >Home</a>
+        <a href="products.html" class="active">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+
+      </nav>
+      <div class="nav-right">
+        <div class="cart-wrapper" onclick="goToCart()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </div>
+        <span class="user-icon" onclick="handleLogout()">👤➡️</span>
+      </div>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="shop-header">
+      <h1>Our Products</h1>
+      <p>Browse our complete collection of premium sports equipment</p>
+    </div>
+
+    
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('footwear')">Footwear</button>
+      <button class="filter-btn" onclick="filterProducts('clothing')">Clothing</button>
+      <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+      <button class="filter-btn" onclick="filterProducts('equipment')">Equipment</button>
+    </div>
+
+    
+    <div class="products-grid" id="products-grid">
+      <div class="product-card" data-category="footwear">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?w=400&h=400&fit=crop" alt="Pro Running Shoes" width="280" height="250">
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Footwear</div>
+          <div class="product-name">Pro Running Shoes</div>
+          <div class="product-description">High-performance running shoes with advanced cushioning technology</div>
+          <div class="product-footer">
+            <div class="product-price">£129.99</div>
+            <div class="product-stock stock-high">15 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Pro Running Shoes', 129.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="clothing">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/3622622/pexels-photo-3622622.jpeg?w=400&h=400&fit=crop" alt="Athletic T-Shirt" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Clothing</div>
+          <div class="product-name">Athletic T-Shirt</div>
+          <div class="product-description">Breathable athletic t-shirt for all sports activities</div>
+          <div class="product-footer">
+            <div class="product-price">£34.99</div>
+            <div class="product-stock stock-high">45 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Athletic T-Shirt', 34.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="accessories">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/1906435/pexels-photo-1906435.jpeg?w=400&h=400&fit=crop" alt="Sports Backpack" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Accessories</div>
+          <div class="product-name">Sports Backpack</div>
+          <div class="product-description">Durable backpack with multiple compartments and storage</div>
+          <div class="product-footer">
+            <div class="product-price">£79.99</div>
+            <div class="product-stock stock-high">20 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Sports Backpack', 79.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="equipment">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?w=400&h=400&fit=crop" alt="Professional Soccer Ball" width="280" height="250">
+          <span class="product-badge">Sale</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Equipment</div>
+          <div class="product-name">Professional Soccer Ball</div>
+          <div class="product-description">Official size soccer ball for training and matches</div>
+          <div class="product-footer">
+            <div class="product-price">£49.99</div>
+            <div class="product-stock stock-high">30 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Professional Soccer Ball', 49.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="clothing">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/3622620/pexels-photo-3622620.jpeg?w=400&h=400&fit=crop" alt="Training Shorts" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Clothing</div>
+          <div class="product-name">Training Shorts</div>
+          <div class="product-description">Lightweight training shorts with moisture-wicking</div>
+          <div class="product-footer">
+            <div class="product-price">£44.99</div>
+            <div class="product-stock stock-high">35 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Training Shorts', 44.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="footwear">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/2529157/pexels-photo-2529157.jpeg?w=400&h=400&fit=crop" alt="Basketball Shoes" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Footwear</div>
+          <div class="product-name">Basketball Shoes</div>
+          <div class="product-description">High-top basketball shoes with ankle support</div>
+          <div class="product-footer">
+            <div class="product-price">£139.99</div>
+            <div class="product-stock stock-low">12 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Basketball Shoes', 139.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="accessories">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?w=400&h=400&fit=crop" alt="Sports Watch" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Accessories</div>
+          <div class="product-name">Sports Watch</div>
+          <div class="product-description">Fitness tracking sports watch with heart rate monitor</div>
+          <div class="product-footer">
+            <div class="product-price">£199.99</div>
+            <div class="product-stock stock-low">8 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Sports Watch', 199.99)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="equipment">
+        <div class="product-image">
+          <img src="https://images.pexels.com/photos/5361637/pexels-photo-5361637.jpeg?w=400&h=400&fit=crop" alt="Tennis Racket" width="280" height="250">
+        </div>
+        <div class="product-info">
+          <div class="product-category">Equipment</div>
+          <div class="product-name">Tennis Racket</div>
+          <div class="product-description">Professional tennis racket for advanced players</div>
+          <div class="product-footer">
+            <div class="product-price">£159.99</div>
+            <div class="product-stock stock-low">5 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-small btn-full-width" onclick="addToCart('Tennis Racket', 159.99)">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About SportGear</h3>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SportGear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

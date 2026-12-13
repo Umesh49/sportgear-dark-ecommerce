@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - SportGear</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">⚡ SPORTGEAR</a>
+      <nav>
+        <a href="admin.html" class="active">Dashboard</a>
+        <a href="admin-products.html">Products</a>
+        <a href="admin-orders.html">Orders</a>
+      </nav>
+      <div class="nav-right">
+        <span class="user-icon" onclick="handleLogout()" style="cursor: pointer;" title="Logout">👤➡️</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome back! Here's your store overview.</p>
+      </div>
+
+      <div class="admin-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value">24</div>
+          <div class="stat-desc">Active listings</div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #4caf50;">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" style="color: #4caf50;">12</div>
+          <div class="stat-desc">This month</div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #ffc107;">
+          <div class="stat-label">Low Stock Items</div>
+          <div class="stat-value" style="color: #ffc107;">3</div>
+          <div class="stat-desc">Need attention</div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #2196f3;">
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" style="color: #2196f3;">€4,850</div>
+          <div class="stat-desc">All time</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Recent Orders</h2>
+      <p class="section-subtitle">Latest customer purchases</p>
+
+      <div class="order-card">
+        <div class="order-header">
+          <span class="order-id">ORD-001250</span>
+          <span class="order-status status-delivered">Delivered</span>
+        </div>
+        <div class="order-details">
+          <div class="detail-item">
+            <span class="detail-label">Customer</span>
+            <span class="detail-value">John Anderson</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">john@email.com</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value">Jan 15, 2025</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Items</span>
+            <span class="detail-value">3 items</span>
+          </div>
+        </div>
+        <div class="order-total">€287.50</div>
+      </div>
+
+      <div class="order-card">
+        <div class="order-header">
+          <span class="order-id">ORD-001249</span>
+          <span class="order-status status-processing">Processing</span>
+        </div>
+        <div class="order-details">
+          <div class="detail-item">
+            <span class="detail-label">Customer</span>
+            <span class="detail-value">Sarah Mitchell</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">sarah.m@email.com</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <span class="detail-value">Jan 14, 2025</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Items</span>
+            <span class="detail-value">2 items</span>
+          </div>
+        </div>
+        <div class="order-total">€156.98</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Admin Tools</h3>
+        <ul>
+          <li><a href="admin.html">Dashboard</a></li>
+          <li><a href="admin-products.html">Products</a></li>
+          <li><a href="admin-orders.html">Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Store</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SportGear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+
+</html>

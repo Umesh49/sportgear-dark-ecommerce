@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportGear - Premium Sports Equipment Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">⚡ SPORTGEAR</a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+
+      </nav>
+      <div class="nav-right">
+        <div class="cart-wrapper" onclick="goToCart()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </div>
+        <span class="user-icon" onclick="handleLogout()">👤➡️</span>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🏆 Premium Athletic Gear</div>
+      <h1>Elevate Your Game</h1>
+      <p>Discover premium sports equipment designed for champions. From professional athletes to fitness enthusiasts, we
+        have everything you need to dominate your sport.</p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-primary">Shop Now</a>
+        <a href="#categories" class="btn btn-secondary">Explore Collections</a>
+      </div>
+    </div>
+    <div class="hero-stadium"></div>
+  </section>
+
+  <div class="container">
+
+    
+    <section class="section" id="categories">
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Find exactly what you're looking for</p>
+      <div class="categories-grid">
+        <div class="category-card" onclick="window.location.href='products.html?category=footwear'">
+          <div class="category-image">👟</div>
+          <div class="category-info">
+            <div class="category-name">Footwear</div>
+            <div class="category-description">Running shoes, trainers & more</div>
+          </div>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?category=clothing'">
+          <div class="category-image">👕</div>
+          <div class="category-info">
+            <div class="category-name">Clothing</div>
+            <div class="category-description">T-shirts, shorts & apparel</div>
+          </div>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?category=accessories'">
+          <div class="category-image">🎒</div>
+          <div class="category-info">
+            <div class="category-name">Accessories</div>
+            <div class="category-description">Bags, caps & gear</div>
+          </div>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?category=equipment'">
+          <div class="category-image">⚽</div>
+          <div class="category-info">
+            <div class="category-name">Equipment</div>
+            <div class="category-description">Balls, rackets & more</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Our best-selling items handpicked for you</p>
+      <div class="products-grid" id="featured-products">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop"
+              alt="Pro Runner Shoes">
+            <span class="product-badge">Sale</span>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Footwear</div>
+            <div class="product-name">Pro Runner Shoes</div>
+            <div class="product-description">Lightweight and responsive running shoes with advanced cushioning</div>
+            <div class="product-footer">
+              <div class="product-price">€129.99</div>
+              <div class="product-stock stock-high">15 left</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop"
+              alt="Athletic T-Shirt">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Clothing</div>
+            <div class="product-name">Athletic T-Shirt</div>
+            <div class="product-description">Breathable athletic t-shirt for all sports and activities</div>
+            <div class="product-footer">
+              <div class="product-price">€34.99</div>
+              <div class="product-stock stock-high">45 left</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop"
+              alt="Sports Backpack">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Accessories</div>
+            <div class="product-name">Sports Backpack</div>
+            <div class="product-description">Durable backpack with multiple compartments for all your gear</div>
+            <div class="product-footer">
+              <div class="product-price">€79.99</div>
+              <div class="product-stock stock-high">20 left</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1660926655155-8b1f8f9079f5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c29jY2VyJTIwYmFsbHxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000"
+              alt="Professional Soccer Ball">
+          </div>
+          <div class="product-info">
+            <div class="product-category">Equipment</div>
+            <div class="product-name">Professional Soccer Ball</div>
+            <div class="product-description">Official size soccer ball for training and competitive matches</div>
+            <div class="product-footer">
+              <div class="product-price">€49.99</div>
+              <div class="product-stock stock-high">30 left</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Fast Shipping</h3>
+          <p>Get your gear within 2-3 business days with free shipping on orders over €50</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Quality Assured</h3>
+          <p>All products are tested and certified for maximum performance and durability</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💯</div>
+          <h3>Best Prices</h3>
+          <p>We guarantee the lowest prices without compromising on quality</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">↩️</div>
+          <h3>Easy Returns</h3>
+          <p>30-day return policy with no questions asked for your peace of mind</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About SportGear</h3>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SportGear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+
+</html>

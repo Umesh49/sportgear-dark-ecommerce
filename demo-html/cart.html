@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - SportGear</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">⚡ SPORTGEAR</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+
+      </nav>
+      <div class="nav-right">
+        <div class="cart-wrapper" onclick="goToCart()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </div>
+        <span class="user-icon" onclick="handleLogout()">👤➡️</span>
+      </div>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="cart-page-header">
+      <h1>Shopping Cart</h1>
+      <p>Review your items before checkout</p>
+    </div>
+
+    <div class="cart-layout">
+      
+      <div class="cart-container" id="cart-items">
+        
+        <div class="cart-item">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?w=130&h=130&fit=crop" alt="Pro Running Shoes" width="130" height="130">
+          </div>
+          <div class="cart-item-details">
+            <div class="cart-item-name">Pro Running Shoes</div>
+            <div class="cart-item-category">Footwear</div>
+            <div class="cart-item-price">£129.99</div>
+            <div class="quantity-control">
+              <button onclick="updateQuantity(1, -1)">−</button>
+              <input type="number" value="1" min="1">
+              <button onclick="updateQuantity(1, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-remove">
+            <button class="btn-remove" onclick="removeItem(1)">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-item">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/3622622/pexels-photo-3622622.jpeg?w=130&h=130&fit=crop" alt="Athletic T-Shirt" width="130" height="130">
+          </div>
+          <div class="cart-item-details">
+            <div class="cart-item-name">Athletic T-Shirt</div>
+            <div class="cart-item-category">Clothing</div>
+            <div class="cart-item-price">£34.99</div>
+            <div class="quantity-control">
+              <button onclick="updateQuantity(2, -1)">−</button>
+              <input type="number" value="2" min="1">
+              <button onclick="updateQuantity(2, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-remove">
+            <button class="btn-remove" onclick="removeItem(2)">Remove</button>
+          </div>
+        </div>
+
+        <div class="cart-item">
+          <div class="cart-item-image">
+            <img src="https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?w=130&h=130&fit=crop" alt="Professional Soccer Ball" width="130" height="130">
+          </div>
+          <div class="cart-item-details">
+            <div class="cart-item-name">Professional Soccer Ball</div>
+            <div class="cart-item-category">Equipment</div>
+            <div class="cart-item-price">£49.99</div>
+            <div class="quantity-control">
+              <button onclick="updateQuantity(3, -1)">−</button>
+              <input type="number" value="1" min="1">
+              <button onclick="updateQuantity(3, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-remove">
+            <button class="btn-remove" onclick="removeItem(3)">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">£214.96</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span id="shipping">£0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax:</span>
+          <span id="tax">£34.39</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span id="total">£249.35</span>
+        </div>
+        <button class="btn btn-primary btn-full-width" style="margin-top: 1.5rem;" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        <a href="products.html" class="btn btn-secondary btn-full-width" style="margin-top: 1rem; text-align: center;">Continue Shopping</a>
+      </div>
+    </div>
+
+    
+    <div class="empty-cart" id="empty-cart" style="display: none;">
+      <div class="empty-cart-content">
+        <div class="empty-cart-icon">🛒</div>
+        <h2>Your Cart is Empty</h2>
+        <p>Looks like you haven't added any items yet. Start shopping to fill your cart!</p>
+        <a href="products.html" class="btn btn-primary">Start Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About SportGear</h3>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SportGear. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
